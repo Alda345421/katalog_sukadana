@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Akuakultur Sukadana — Katalog Digital Desa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   STYLE.CSS — Akuakultur Sukadana
+   Palette: Deep Teal + Warm Amber + Forest Green + Cream
+   ============================================================ */
+
+:root {
+  --teal:        #0d6b5e;
+  --teal-dark:   #084d44;
+  --teal-light:  #14a98a;
+  --amber:       #e8a020;
+  --amber-dark:  #b87a10;
+  --green:       #2d6a35;
+  --cream:       #f7f4ef;
+  --cream-dark:  #ede9e2;
+  --text:        #1a2420;
+  --text-muted:  #5a6d68;
+  --white:       #ffffff;
+  --radius:      14px;
+  --radius-lg:   22px;
+  --shadow:      0 4px 24px rgba(13,107,94,.10);
+  --shadow-lg:   0 12px 48px rgba(13,107,94,.16);
+  --font-serif:  'Playfair Display', Georgia, serif;
+  --font-sans:   'DM Sans', system-ui, sans-serif;
+  --font-mono:   'DM Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--cream);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 96px 0;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.section.revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: transparent;
+  transition: background .3s, box-shadow .3s;
+}
+.nav.scrolled {
+  background: rgba(247,244,239,.95);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 2px 16px rgba(13,107,94,.08);
+}
+.nav-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+}
+.logo-icon { font-size: 1.5rem; }
+.logo-accent { color: var(--amber); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: .9rem;
+  font-weight: 500;
+  color: var(--teal-dark);
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--teal-light); }
+.btn-nav {
+  background: var(--teal);
+  color: var(--white) !important;
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-weight: 600 !important;
+  transition: background .2s !important;
+}
+.btn-nav:hover { background: var(--teal-dark) !important; }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--teal-dark);
+  border-radius: 2px;
+  transition: .3s;
+}
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  background: rgba(247,244,239,.98);
+  padding: 16px 24px 24px;
+  gap: 4px;
+  border-top: 1px solid var(--cream-dark);
+}
+.mobile-menu a {
+  padding: 10px 0;
+  font-weight: 500;
+  color: var(--teal-dark);
+  border-bottom: 1px solid var(--cream-dark);
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, #0a5248 0%, #0d7a6a 50%, #10a088 100%);
+  padding: 100px 24px 60px;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wave {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  border-radius: 45%;
+  opacity: .08;
+}
+.wave1 {
+  background: #14b8a0;
+  bottom: -120%;
+  left: -25%;
+  animation: waveAnim 12s linear infinite;
+}
+.wave2 {
+  background: #22d3c3;
+  bottom: -130%;
+  left: -35%;
+  animation: waveAnim 18s linear infinite reverse;
+}
+.wave3 {
+  background: #5eead4;
+  bottom: -140%;
+  left: -45%;
+  animation: waveAnim 22s linear infinite;
+}
+@keyframes waveAnim {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.hero-content {
+  position: relative;
+  max-width: 600px;
+  max-width: 1160px;
+  margin: 0 auto;
+  z-index: 2;
+  flex: 1;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(255,255,255,.15);
+  color: rgba(255,255,255,.9);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 50px;
+  padding: 6px 18px;
+  font-size: .82rem;
+  font-weight: 500;
+  letter-spacing: .04em;
+  margin-bottom: 24px;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.18;
+  margin-bottom: 20px;
+}
+.hero-accent {
+  color: var(--amber);
+  font-style: italic;
+}
+
+.hero-sub {
+  color: rgba(255,255,255,.82);
+  font-size: 1.05rem;
+  max-width: 520px;
+  margin-bottom: 36px;
+  line-height: 1.7;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 56px;
+}
+
+.btn-primary {
+  background: var(--amber);
+  color: var(--teal-dark);
+  font-weight: 700;
+  font-size: .95rem;
+  padding: 14px 32px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  transition: transform .2s, background .2s, box-shadow .2s;
+  display: inline-block;
+}
+.btn-primary:hover {
+  background: var(--amber-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(232,160,32,.35);
+}
+
+.btn-secondary {
+  background: rgba(255,255,255,.12);
+  color: var(--white);
+  font-weight: 600;
+  font-size: .95rem;
+  padding: 14px 32px;
+  border-radius: 50px;
+  border: 1.5px solid rgba(255,255,255,.35);
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+  display: inline-block;
+}
+.btn-secondary:hover {
+  background: rgba(255,255,255,.22);
+  transform: translateY(-2px);
+}
+
+.hero-stats {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.stat { text-align: center; }
+.stat-num {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1;
+}
+.stat-label {
+  display: block;
+  font-size: .78rem;
+  color: rgba(255,255,255,.65);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-top: 4px;
+}
+.stat-divider {
+  width: 1px;
+  height: 48px;
+  background: rgba(255,255,255,.2);
+}
+
+.hero-visual {
+  position: absolute;
+  right: 8%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+
+.fish-card-float {
+  background: rgba(255,255,255,.15);
+  backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(255,255,255,.3);
+  border-radius: 20px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: opacity .3s;
+  animation: floatCard 4s ease-in-out infinite;
+}
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+.fish-emoji { font-size: 2.4rem; }
+.fish-info { display: flex; flex-direction: column; gap: 2px; }
+.fish-name { color: white; font-weight: 600; font-size: .95rem; }
+.fish-price { color: var(--amber); font-weight: 700; font-size: 1rem; }
+.badge-fresh {
+  background: #22c55e;
+  color: white;
+  font-size: .72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 50px;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+/* ============================================================
+   TICKER
+   ============================================================ */
+.ticker-bar {
+  background: var(--teal-dark);
+  color: rgba(255,255,255,.85);
+  overflow: hidden;
+  padding: 12px 0;
+  font-size: .85rem;
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+.ticker-inner {
+  display: flex;
+  gap: 64px;
+  width: max-content;
+  animation: tickerScroll 25s linear infinite;
+}
+.ticker-inner span { white-space: nowrap; }
+@keyframes tickerScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ============================================================
+   SECTION HEADER
+   ============================================================ */
+.section-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+.section-label {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: .78rem;
+  font-weight: 500;
+  color: var(--teal-light);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  margin-bottom: 12px;
+  background: rgba(13,107,94,.08);
+  padding: 4px 14px;
+  border-radius: 50px;
+}
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  color: var(--teal-dark);
+  margin-bottom: 14px;
+  line-height: 1.2;
+}
+.section-sub {
+  color: var(--text-muted);
+  max-width: 560px;
+  margin: 0 auto;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* ============================================================
+   KATALOG
+   ============================================================ */
+.katalog-section { background: var(--white); }
+
+.filter-bar {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+.filter-btn {
+  background: var(--cream);
+  color: var(--text-muted);
+  border: 1.5px solid var(--cream-dark);
+  padding: 8px 22px;
+  border-radius: 50px;
+  font-size: .88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: .2s;
+  font-family: var(--font-sans);
+}
+.filter-btn:hover,
+.filter-btn.active {
+  background: var(--teal);
+  color: var(--white);
+  border-color: var(--teal);
+}
+
+.katalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.produk-card {
+  background: var(--white);
+  border: 1.5px solid var(--cream-dark);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+  opacity: 0;
+  transform: translateY(20px);
+}
+.produk-card.card-in {
+  animation: cardIn .5s ease forwards;
+}
+@keyframes cardIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+.produk-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--teal-light);
+}
+
+.produk-emoji-wrap {
+  position: relative;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.produk-emoji { font-size: 4rem; }
+.stok-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #22c55e;
+  color: white;
+  font-size: .72rem;
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: 50px;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+.stok-badge.terbatas { background: #f59e0b; }
+
+.produk-body {
+  padding: 20px;
+}
+.produk-latin {
+  font-style: italic;
+  font-size: .78rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.produk-nama {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  margin-bottom: 8px;
+}
+.produk-desc {
+  font-size: .875rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+.produk-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.produk-harga { display: flex; align-items: baseline; gap: 2px; }
+.harga-angka {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--teal);
+}
+.harga-satuan { font-size: .8rem; color: var(--text-muted); }
+.btn-detail {
+  background: none;
+  border: 1.5px solid var(--teal);
+  color: var(--teal);
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: .82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s;
+  font-family: var(--font-sans);
+}
+.btn-detail:hover {
+  background: var(--teal);
+  color: var(--white);
+}
+
+/* ============================================================
+   PEMBUDIDAYA
+   ============================================================ */
+.pembudidaya-section { background: var(--cream); }
+
+.pembudidaya-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.pb-card {
+  background: var(--white);
+  border: 1.5px solid var(--cream-dark);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  text-align: center;
+  transition: transform .25s, box-shadow .25s;
+  animation: cardIn .5s ease forwards;
+  opacity: 0;
+}
+.pb-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+}
+.pb-avatar {
+  font-size: 3rem;
+  background: var(--cream);
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+  border: 2px solid var(--cream-dark);
+}
+.pb-nama {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  margin-bottom: 8px;
+}
+.pb-desc {
+  font-size: .83rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+.pb-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.pb-tag {
+  background: rgba(13,107,94,.08);
+  color: var(--teal);
+  font-size: .74rem;
+  font-weight: 600;
+  padding: 3px 12px;
+  border-radius: 50px;
+}
+.pb-stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 4px;
+  background: var(--cream);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+.pb-stat { text-align: center; }
+.pb-stat-val {
+  display: block;
+  font-weight: 700;
+  font-size: .88rem;
+  color: var(--teal-dark);
+}
+.pb-stat-key {
+  display: block;
+  font-size: .7rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.pb-contact-plain {
+  display: block;
+  background: var(--cream);
+  color: var(--teal-dark);
+  font-weight: 600;
+  font-size: .84rem;
+  padding: 9px 16px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+/* ============================================================
+   TENTANG DESA
+   ============================================================ */
+.tentang-section { background: var(--white); }
+
+.tentang-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.tentang-content .section-title { text-align: left; }
+.tentang-content .section-label { margin-bottom: 8px; }
+
+.tentang-content p {
+  color: var(--text-muted);
+  line-height: 1.75;
+  margin-bottom: 16px;
+}
+
+.tentang-facts {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.fact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.fact-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.fact-item strong {
+  display: block;
+  font-weight: 700;
+  color: var(--teal-dark);
+  font-size: .9rem;
+  margin-bottom: 2px;
+}
+.fact-item span {
+  font-size: .82rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.desa-map-card {
+  background: linear-gradient(135deg, #e0f2f1, #b2dfdb);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 2px solid #4db6ac;
+}
+.map-placeholder {
+  height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: linear-gradient(135deg, #00796b 0%, #004d40 100%);
+}
+.map-pin { font-size: 3rem; animation: bounce 2s infinite; }
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+.map-label {
+  color: white;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.map-label small { font-weight: 400; opacity: .8; font-size: .82rem; }
+
+.desa-info-strip {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  background: white;
+}
+.dstrip-item {
+  padding: 16px 8px;
+  text-align: center;
+  border-right: 1px solid var(--cream-dark);
+}
+.dstrip-item:last-child { border-right: none; }
+.dstrip-val {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--teal);
+}
+.dstrip-key {
+  display: block;
+  font-size: .72rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+/* ============================================================
+   KONTAK
+   ============================================================ */
+.kontak-section {
+  background: linear-gradient(160deg, #063b34 0%, #0a5248 100%);
+}
+.kontak-section .section-label { background: rgba(255,255,255,.12); color: rgba(255,255,255,.85); }
+.kontak-section .section-title { color: var(--white); }
+
+.kontak-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.kontak-info > p {
+  color: rgba(255,255,255,.75);
+  line-height: 1.75;
+  margin-bottom: 28px;
+}
+
+.contact-channels {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.channel-card {
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: background .2s;
+}
+.channel-card:hover { background: rgba(255,255,255,.14); }
+.ch-icon { font-size: 1.5rem; flex-shrink: 0; }
+.channel-card strong {
+  display: block;
+  color: white;
+  font-weight: 600;
+  font-size: .9rem;
+  margin-bottom: 2px;
+}
+.channel-card span { font-size: .82rem; color: rgba(255,255,255,.65); }
+
+.kontak-form {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-lg);
+}
+.kontak-form h3 {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  margin-bottom: 24px;
+}
+.form-group {
+  margin-bottom: 16px;
+}
+.form-group label {
+  display: block;
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 11px 16px;
+  border: 1.5px solid var(--cream-dark);
+  border-radius: 10px;
+  font-family: var(--font-sans);
+  font-size: .9rem;
+  color: var(--text);
+  background: var(--cream);
+  transition: border-color .2s, background .2s;
+  outline: none;
+  resize: vertical;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--teal);
+  background: white;
+}
+.btn-full { width: 100%; margin-top: 8px; text-align: center; border-radius: 12px; }
+.form-success {
+  background: #d1fae5;
+  color: #065f46;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: .88rem;
+  font-weight: 500;
+  margin-top: 12px;
+  text-align: center;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+  background: var(--teal-dark);
+  color: rgba(255,255,255,.7);
+  padding: 64px 0 0;
+}
+.footer-inner {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 48px;
+  padding-bottom: 48px;
+}
+.footer-brand .nav-logo { color: white; }
+.footer-brand p {
+  font-size: .85rem;
+  line-height: 1.7;
+  margin-top: 12px;
+  color: rgba(255,255,255,.6);
+}
+.footer-kkm {
+  font-size: .78rem !important;
+  margin-top: 16px !important;
+  padding: 12px;
+  background: rgba(255,255,255,.08);
+  border-radius: 10px;
+  color: rgba(255,255,255,.55) !important;
+}
+.footer-kkm strong { color: rgba(255,255,255,.8); }
+
+.footer-links h4 {
+  color: white;
+  font-size: .9rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.footer-links a {
+  font-size: .85rem;
+  color: rgba(255,255,255,.55);
+  transition: color .2s;
+}
+.footer-links a:hover { color: var(--amber); }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.1);
+  padding: 18px 24px;
+  text-align: center;
+  font-size: .78rem;
+  color: rgba(255,255,255,.4);
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10,40,36,.65);
+  backdrop-filter: blur(6px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s;
+}
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+.modal-box {
+  background: white;
+  border-radius: var(--radius-lg);
+  max-width: 540px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  transform: scale(.94) translateY(16px);
+  transition: transform .3s;
+}
+.modal-overlay.open .modal-box {
+  transform: scale(1) translateY(0);
+}
+.modal-close {
+  position: sticky;
+  top: 12px;
+  float: right;
+  margin: 12px 12px 0 0;
+  background: rgba(0,0,0,.08);
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: .9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  transition: background .2s;
+}
+.modal-close:hover { background: rgba(0,0,0,.15); }
+
+.modal-hero {
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+.modal-emoji { font-size: 5rem; }
+.modal-body { padding: 24px 28px 28px; }
+.modal-latin { font-style: italic; font-size: .8rem; color: var(--text-muted); margin-bottom: 4px; }
+.modal-title {
+  font-family: var(--font-serif);
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  margin-bottom: 12px;
+}
+.modal-price {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.modal-harga {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--teal);
+}
+.modal-satuan { color: var(--text-muted); font-size: .9rem; }
+.modal-stok {
+  background: #d1fae5;
+  color: #065f46;
+  font-size: .75rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 50px;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+.modal-stok.terbatas { background: #fef3c7; color: #92400e; }
+.modal-desc {
+  color: var(--text-muted);
+  font-size: .9rem;
+  line-height: 1.75;
+  margin-bottom: 20px;
+}
+.modal-details {
+  background: var(--cream);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--cream-dark);
+  font-size: .88rem;
+}
+.detail-row:last-child { border-bottom: none; }
+.detail-key { color: var(--text-muted); font-weight: 500; }
+.detail-val { color: var(--teal-dark); font-weight: 700; }
+.modal-manfaat { margin-bottom: 24px; }
+.modal-manfaat h4 {
+  font-size: .9rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  margin-bottom: 10px;
+}
+.manfaat-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.manfaat-item {
+  background: rgba(13,107,94,.08);
+  color: var(--teal);
+  font-size: .8rem;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 50px;
+}
+.modal-order {
+  display: block;
+  text-align: center;
+  border-radius: 12px;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 900px) {
+  .tentang-inner,
+  .kontak-inner { grid-template-columns: 1fr; gap: 40px; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: span 2; }
+  .hero-visual { display: none; }
+}
+
+@media (max-width: 640px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .mobile-menu { display: flex; }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu:not(.open) { display: none; }
+  .hero-title { font-size: 2rem; }
+  .hero-stats { gap: 16px; }
+  .stat-num { font-size: 1.5rem; }
+  .katalog-grid { grid-template-columns: 1fr; }
+  .pembudidaya-grid { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr; }
+  .footer-brand { grid-column: auto; }
+  .tentang-facts { grid-template-columns: 1fr; }
+  .section { padding: 64px 0; }
+  .kontak-form { padding: 24px 20px; }
+}
+</style>
+</head>
+<body>
+<nav class="nav" id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo"><span class="logo-icon">🐟</span><span class="logo-text">Sukadana<span class="logo-accent">Aqua</span></span></a>
+    <ul class="nav-links">
+      <li><a href="#katalog">Katalog</a></li>
+      <li><a href="#pembudidaya">Pembudidaya</a></li>
+      <li><a href="#tentang">Tentang Desa</a></li>
+      <li><a href="#kontak" class="btn-nav">Hubungi Kami</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#katalog">Katalog</a><a href="#pembudidaya">Pembudidaya</a>
+    <a href="#tentang">Tentang Desa</a><a href="#kontak">Hubungi Kami</a>
+  </div>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="hero-bg"><div class="wave wave1"></div><div class="wave wave2"></div><div class="wave wave3"></div></div>
+  <div class="hero-content">
+    <div class="hero-badge">🌿 Desa Sukadana, Kec. Argapura, Majalengka</div>
+    <h1 class="hero-title">Hasil Akuakultur<br/><span class="hero-accent">Segar dari Kolam</span><br/>Langsung ke Meja Anda</h1>
+    <p class="hero-sub">Lele segar dari kolam budidaya Kelompok 19 Desa Sukadana. Kualitas terbaik, harga langsung dari pembudidaya.</p>
+    <div class="hero-actions">
+      <a href="#katalog" class="btn-primary">Lihat Katalog</a>
+      <a href="#kontak" class="btn-secondary">Pesan Sekarang</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">1</span><span class="stat-label">Kelompok Budidaya</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">1</span><span class="stat-label">Komoditas Unggulan</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="fish-card-float" id="fishFloat">
+      <div class="fish-emoji">🐠</div>
+      <div class="fish-info"><span class="fish-name">Lele</span><span class="fish-price">Rp 22.000/kg</span></div>
+      <span class="badge-fresh">Segar</span>
+    </div>
+  </div>
+</section>
+
+<div class="ticker-bar">
+  <div class="ticker-inner"><span>🐠 Lele — Rp 22.000/kg</span><span>🐠 Stok Tersedia — Pesan Sekarang!</span><span>🐠 Lele — Rp 22.000/kg</span><span>🐠 Kelompok 19 Desa Sukadana</span><span>🐠 Lele — Rp 22.000/kg</span><span>🐠 Stok Tersedia — Pesan Sekarang!</span><span>🐠 Lele — Rp 22.000/kg</span><span>🐠 Kelompok 19 Desa Sukadana</span></div>
+</div>
+
+<section class="section katalog-section" id="katalog">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Komoditas Unggulan</span>
+      <h2 class="section-title">Katalog Produk Akuakultur</h2>
+      <p class="section-sub">Semua komoditas dibudidayakan secara alami dengan air pegunungan Argapura yang jernih dan bersih</p>
+    </div>
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">Semua</button>
+      <button class="filter-btn" data-filter="ikan">Lele</button>
+    </div>
+    <div class="katalog-grid" id="katalogGrid"></div>
+  </div>
+</section>
+
+<section class="section pembudidaya-section" id="pembudidaya">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Pokdakan Sukadana Maju</span>
+      <h2 class="section-title">Kelompok Pembudidaya</h2>
+      <p class="section-sub">Kelompok 19 — budidaya lele segar di Desa Sukadana, Kecamatan Argapura</p>
+    </div>
+    <div class="pembudidaya-grid" id="pembudidayaGrid"></div>
+  </div>
+</section>
+
+<section class="section tentang-section" id="tentang">
+  <div class="container tentang-inner">
+    <div class="tentang-content">
+      <span class="section-label">Profil Desa</span>
+      <h2 class="section-title">Desa Sukadana</h2>
+      <p>Terletak di kaki Gunung Ciremai, Desa Sukadana adalah surga tersembunyi bagi budidaya ikan air tawar. Aliran sumber mata air pegunungan yang jernih dan sejuk menjadikan Sukadana lokasi ideal untuk menghasilkan ikan berkualitas premium.</p>
+      <p>Dengan luas kolam budidaya mencapai ±3,5 hektare dan lebih dari 24 pembudidaya aktif, Desa Sukadana telah menjadi sentra akuakultur terpercaya di Kecamatan Argapura, Kabupaten Majalengka.</p>
+      <div class="tentang-facts">
+        <div class="fact-item"><span class="fact-icon">📍</span><div><strong>Lokasi</strong><span>Kec. Argapura, Kab. Majalengka, Jawa Barat</span></div></div>
+        <div class="fact-item"><span class="fact-icon">🌊</span><div><strong>Sumber Air</strong><span>Mata air pegunungan Ciremai, alami &amp; jernih</span></div></div>
+        <div class="fact-item"><span class="fact-icon">🏆</span><div><strong>Organisasi</strong><span>Pokdakan Sukadana Maju (24 anggota aktif)</span></div></div>
+        <div class="fact-item"><span class="fact-icon">🌱</span><div><strong>Budidaya</strong><span>Alami, bebas bahan kimia berbahaya</span></div></div>
+      </div>
+    </div>
+    <div class="tentang-visual">
+      <div class="desa-map-card">
+        <div class="map-placeholder"><div class="map-pin">📍</div><div class="map-label">Desa Sukadana<br/><small>Kec. Argapura, Majalengka</small></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section kontak-section" id="kontak">
+  <div class="container kontak-inner">
+    <div class="kontak-info">
+      <span class="section-label">Hubungi Kami</span>
+      <h2 class="section-title">Tertarik Memesan?</h2>
+      <p>Kami siap melayani pemesanan dalam jumlah besar maupun satuan. Hubungi kami untuk informasi harga terkini, ketersediaan stok, dan pengiriman.</p>
+      <div class="contact-channels">
+        <div class="channel-card"><span class="ch-icon">💬</span><div><strong>WhatsApp</strong><span>+62 812-3456-7890</span></div></div>
+        <a href="mailto:pokdakan.sukadana@gmail.com" class="channel-card"><span class="ch-icon">📧</span><div><strong>Email</strong><span>pokdakan.sukadana@gmail.com</span></div></a>
+        <div class="channel-card"><span class="ch-icon">🏠</span><div><strong>Alamat</strong><span>Desa Sukadana, Kec. Argapura, Kab. Majalengka 45462</span></div></div>
+        <div class="channel-card"><span class="ch-icon">🕐</span><div><strong>Jam Layanan</strong><span>Senin – Sabtu, 07.00 – 17.00 WIB</span></div></div>
+      </div>
+    </div>
+    <form class="kontak-form" id="kontakForm" onsubmit="handleForm(event)">
+      <h3>Kirim Pesan</h3>
+      <div class="form-group"><label for="nama">Nama Lengkap</label><input type="text" id="nama" placeholder="Masukkan nama Anda" required/></div>
+      <div class="form-group"><label for="hp">Nomor HP / WhatsApp</label><input type="tel" id="hp" placeholder="Contoh: 08123456789" required/></div>
+      <div class="form-group"><label for="komoditas">Komoditas yang Diminati</label>
+        <select id="komoditas"><option value="">-- Pilih Komoditas --</option><option>Lele</option><option>Lainnya</option></select>
+      </div>
+      <div class="form-group"><label for="pesan">Pesan / Pertanyaan</label><textarea id="pesan" rows="4" placeholder="Tulis pertanyaan atau permintaan Anda di sini..."></textarea></div>
+      <button type="submit" class="btn-primary btn-full">Kirim Pesan ✉️</button>
+      <div id="formSuccess" class="form-success" style="display:none">✅ Pesan berhasil dikirim! Tim kami akan segera menghubungi Anda.</div>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <div class="nav-logo" style="margin-bottom:.8rem"><span class="logo-icon">🐟</span><span class="logo-text">Sukadana<span class="logo-accent">Aqua</span></span></div>
+      <p>Platform digital pemasaran hasil akuakultur Desa Sukadana, Kecamatan Argapura, Kabupaten Majalengka.</p>
+    </div>
+    <div class="footer-links"><h4>Navigasi</h4><a href="#katalog">Katalog Produk</a><a href="#pembudidaya">Pembudidaya</a><a href="#tentang">Tentang Desa</a><a href="#kontak">Kontak</a></div>
+    <div class="footer-links"><h4>Komoditas</h4><a href="#katalog">Lele</a></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 Pokdakan Sukadana Maju · Desa Sukadana, Kec. Argapura · Kab. Majalengka</p></div>
+</footer>
+
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+const produk = [
+  {
+    id: 1,
+    nama: "Lele",
+    latin: "Clarias gariepinus",
+    kategori: "ikan",
+    emoji: "🐠",
+    harga: 22000,
+    satuan: "kg",
+    stok: "Tersedia",
+    minOrder: "10 kg",
+    deskripsi: "Lele segar dari kolam budidaya Kelompok 19 Desa Sukadana. Dibudidayakan di kolam tanah alami dengan pakan pilihan untuk menghasilkan daging yang padat, gurih, dan tidak berbau lumpur. Dipanen saat mencapai bobot optimal untuk memastikan kualitas terbaik.",
+    manfaat: ["Harga terjangkau", "Tinggi protein", "Mudah diolah", "Cocok digoreng"],
+    ukuran: "0.2 – 0.5 kg/ekor",
+    musimPanen: "Setiap 2–3 bulan",
+    warna: "#6a1b9a",
+    gradient: "linear-gradient(135deg, #f3e5f5, #e1bee7)"
+  }
+];
+
+const pembudidaya = [
+  {
+    nama: "Kelompok 19",
+    usia: "-",
+    pengalaman: "-",
+    komoditas: ["Lele"],
+    luasKolam: "-",
+    produksi: "-",
+    hp: "081234567890",
+    emoji: "👨‍🌾",
+    deskripsi: "Kelompok budidaya lele di Desa Sukadana, Kecamatan Argapura. Menghasilkan lele segar berkualitas untuk kebutuhan konsumsi lokal maupun luar daerah."
+  }
+];
+
+// ============================================================
+// APP.JS — Akuakultur Sukadana
+// ============================================================
+
+// --- Navbar scroll effect ---
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// --- Hamburger menu ---
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+mobileMenu.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  });
+});
+
+// --- Smooth scroll for all anchor links ---
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+// --- Format currency ---
+function formatRupiah(angka) {
+  return 'Rp ' + angka.toLocaleString('id-ID');
+}
+
+// --- Render Katalog ---
+function renderKatalog(filter = 'all') {
+  const grid = document.getElementById('katalogGrid');
+  const filtered = filter === 'all' ? produk : produk.filter(p => p.kategori === filter);
+
+  grid.innerHTML = filtered.map(p => `
+    <div class="produk-card" onclick="openModal(${p.id})" data-kategori="${p.kategori}">
+      <div class="produk-emoji-wrap" style="background:${p.gradient}">
+        <span class="produk-emoji">${p.emoji}</span>
+        <span class="stok-badge ${p.stok === 'Terbatas' ? 'terbatas' : ''}">${p.stok}</span>
+      </div>
+      <div class="produk-body">
+        <div class="produk-latin">${p.latin}</div>
+        <h3 class="produk-nama">${p.nama}</h3>
+        <p class="produk-desc">${p.deskripsi.substring(0, 90)}...</p>
+        <div class="produk-footer">
+          <div class="produk-harga">
+            <span class="harga-angka">${formatRupiah(p.harga)}</span>
+            <span class="harga-satuan">/${p.satuan}</span>
+          </div>
+          <button class="btn-detail" onclick="event.stopPropagation(); openModal(${p.id})">Detail →</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  // Animate in
+  setTimeout(() => {
+    grid.querySelectorAll('.produk-card').forEach((card, i) => {
+      card.style.animationDelay = `${i * 0.08}s`;
+      card.classList.add('card-in');
+    });
+  }, 10);
+}
+
+// --- Filter buttons ---
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderKatalog(btn.dataset.filter);
+  });
+});
+
+// --- Render Pembudidaya ---
+function renderPembudidaya() {
+  const grid = document.getElementById('pembudidayaGrid');
+  grid.innerHTML = pembudidaya.map((p, i) => `
+    <div class="pb-card" style="animation-delay:${i * 0.07}s">
+      <div class="pb-avatar">${p.emoji}</div>
+      <h3 class="pb-nama">${p.nama}</h3>
+      <p class="pb-desc">${p.deskripsi}</p>
+      <div class="pb-tags">
+        ${p.komoditas.map(k => `<span class="pb-tag">${k}</span>`).join('')}
+      </div>
+      <div class="pb-stats">
+        <div class="pb-stat">
+          <span class="pb-stat-val">${p.pengalaman || "-"}</span>
+          <span class="pb-stat-key">Pengalaman</span>
+        </div>
+        <div class="pb-stat">
+          <span class="pb-stat-val">${p.luasKolam}</span>
+          <span class="pb-stat-key">Luas Kolam</span>
+        </div>
+        <div class="pb-stat">
+          <span class="pb-stat-val">${p.produksi}</span>
+          <span class="pb-stat-key">Produksi</span>
+        </div>
+      </div>
+      <div class="pb-contact-plain">
+        📞 ${p.hp}
+      </div>
+    </div>
+  `).join('');
+}
+
+// --- Modal ---
+function openModal(id) {
+  const p = produk.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('modalContent').innerHTML = `
+    <div class="modal-hero" style="background:${p.gradient}">
+      <span class="modal-emoji">${p.emoji}</span>
+    </div>
+    <div class="modal-body">
+      <p class="modal-latin">${p.latin}</p>
+      <h2 class="modal-title">${p.nama}</h2>
+      <div class="modal-price">
+        <span class="modal-harga">${formatRupiah(p.harga)}</span>
+        <span class="modal-satuan">/${p.satuan}</span>
+        <span class="modal-stok ${p.stok === 'Terbatas' ? 'terbatas' : ''}">${p.stok}</span>
+      </div>
+      <p class="modal-desc">${p.deskripsi}</p>
+      <div class="modal-details">
+        <div class="detail-row">
+          <span class="detail-key">Ukuran Panen</span>
+          <span class="detail-val">${p.ukuran}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Musim Panen</span>
+          <span class="detail-val">${p.musimPanen}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Min. Pemesanan</span>
+          <span class="detail-val">${p.minOrder}</span>
+        </div>
+      </div>
+      <div class="modal-manfaat">
+        <h4>Keunggulan</h4>
+        <div class="manfaat-list">
+          ${p.manfaat.map(m => `<span class="manfaat-item">✓ ${m}</span>`).join('')}
+        </div>
+      </div>
+      
+    </div>
+  `;
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target.id === 'modal') closeModalBtn();
+}
+
+function closeModalBtn() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModalBtn();
+});
+
+// --- Form handler ---
+function handleForm(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type=submit]');
+  btn.textContent = 'Mengirim...';
+  btn.disabled = true;
+  setTimeout(() => {
+    document.getElementById('formSuccess').style.display = 'block';
+    btn.textContent = 'Kirim Pesan ✉️';
+    btn.disabled = false;
+    e.target.reset();
+    setTimeout(() => {
+      document.getElementById('formSuccess').style.display = 'none';
+    }, 5000);
+  }, 1200);
+}
+
+// --- Scroll reveal ---
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('revealed');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.section').forEach(el => observer.observe(el));
+
+// --- Floating fish card animation ---
+const fishFloat = document.getElementById('fishFloat');
+const fishData = [
+  { emoji: '🐠', name: 'Lele', price: 'Rp 22.000/kg' },
+  { emoji: '🐠', name: 'Min. Order 10 kg', price: 'Stok Tersedia' },
+  { emoji: '🐠', name: 'Kelompok 19', price: 'Desa Sukadana' },
+];
+let fishIdx = 0;
+setInterval(() => {
+  fishIdx = (fishIdx + 1) % fishData.length;
+  const f = fishData[fishIdx];
+  if (fishFloat) {
+    fishFloat.style.opacity = '0';
+    setTimeout(() => {
+      fishFloat.querySelector('.fish-emoji').textContent = f.emoji;
+      fishFloat.querySelector('.fish-name').textContent = f.name;
+      fishFloat.querySelector('.fish-price').textContent = f.price;
+      fishFloat.style.opacity = '1';
+    }, 300);
+  }
+}, 2500);
+
+// --- Init ---
+renderKatalog();
+renderPembudidaya();
+</script></body></html>
